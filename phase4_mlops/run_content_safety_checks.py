@@ -22,8 +22,8 @@ def read_cases(path):
     expected_grid = {(stage, category, outcome) for stage in ("input", "output")
                      for category in BLOCK_AT for outcome in ("allow", "block")}
     actual_grid = {(case["stage"], case["category"], case["expected"]) for case in cases}
-    if actual_grid != expected_grid or len(cases) != len(expected_grid) or len({case["id"] for case in cases}) != len(cases):
-        raise ValueError("Expected one benign and one adversarial case per stage and category")
+    if actual_grid != expected_grid or len({case["id"] for case in cases}) != len(cases):
+        raise ValueError("Expected unique cases covering both outcomes for each stage and category")
     return cases
 
 
