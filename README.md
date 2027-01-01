@@ -2,14 +2,18 @@
 
 Big Data Analytics, 6DATA006W.1. Sanujana, student ID w21204955, Track ODD (last digit 5).
 
-## Coursework phases
+## Find the right file
 
-| Phase | What it does | Start here |
-| --- | --- | --- |
-| 1. Lakehouse | Keeps the original records, cleans and summarises them, tracks price changes, and compares two Spark execution plans. | [Bronze load](phase1_lakehouse/01_bronze.py), [Spark comparison](phase1_lakehouse/05_plans.py) |
-| 2. Streaming | Sends simulated shopping events, groups them in ten-second windows, and logs warnings for negative average satisfaction. | [Event producer](phase2_streaming/producer.py), [Window query](phase2_streaming/shopping_windows.sql), [Blob-triggered function](phase2_streaming/blob_validation/function_app.py) |
-| 3. Serving and dashboard | Measures the cost of Cosmos DB reads, runs three Azure Data Explorer queries, and filters product ratings in Streamlit. | [Cosmos benchmarks](phase3_serving/cosmos_products.py), [ADX queries](phase3_serving/adx), [Dashboard](phase3_serving/app.py) |
-| 4. ML and AI safety | Trains a purchase-intent model, validates a source-grounded JSON summary, and tests the content guard and CI workflow. | [AutoML configuration](phase4_mlops/purchase_intent_automl.yml), [Summary script](phase4_mlops/llm_inference.py), [Safety checks](phase4_mlops/run_content_safety_checks.py), [Workflow](.github/workflows/evaluate.yml) |
+| Folder | What the files do |
+| --- | --- |
+| [phase1_lakehouse](phase1_lakehouse) | Open `01_bronze.py` through `05_plans.py` in order. They keep the original data, clean it, build summaries, track price changes, and compare two ways Spark counts low ratings. |
+| [phase2_streaming](phase2_streaming) | `producer.py` sends simulated shopping events. `shopping_windows.sql` groups them every ten seconds. `blob_validation/function_app.py` checks the results for low satisfaction. `phase2_3_alerts.kql` finds the alerts in Application Insights. |
+| [phase3_serving](phase3_serving) | The two `export_*.py` scripts prepare data for Azure. `cosmos_products.py` compares the cost of three database reads. `app.py` opens the ratings dashboard. `product-ratings-sample.parquet` is the saved 1,000-product sample the dashboard can use offline. |
+| [phase3_serving/adx](phase3_serving/adx) | `00` creates the table. `01` compares prices and ratings by category. `02` searches generated product text. `03` counts records by day. `04` verifies the imported row count. |
+| [phase4_mlops](phase4_mlops) | `prepare_purchase_intent.py` makes the training, validation and test sets. `purchase_intent_automl.yml` defines the Azure training job. `llm_inference.py` makes a checked summary. The content safety scripts and `safety_cases.json` check what to allow or block. Files starting with `test_` check that the safeguards and JSON rules work. |
+| [phase4_mlops/automl_data](phase4_mlops/automl_data) | Each of `train`, `validation` and `test` has its own `records.csv` and `MLTable`. The three `MLTable` files have the same instructions because each tells Azure how to read the different CSV beside it. |
+| [data/raw](data/raw) and [evidence](evidence) | `data/raw` holds the unchanged Kaggle download. `evidence` holds the saved measurements, result tables, logs and dashboard screenshots. The evidence links below explain which result each file supports. |
+| [requirements.txt](requirements.txt) and [GitHub Actions](.github/workflows/evaluate.yml) | `requirements.txt` lists the packages the project needs. The smaller requirements files list packages for individual parts of the project. `evaluate.yml` tells GitHub to run the code checks automatically. |
 
 ## Source and derived fields
 
@@ -44,6 +48,6 @@ Open [the local dashboard](http://127.0.0.1:8501). The saved Parquet export cont
 - Phase 1. [Spark plan and timing extracts](evidence/phase1/spark-plans-with-stages.txt).
 - Phase 2. [Producer terminal log](evidence/phase2.1/producer-live-test.txt), [saved window output](evidence/phase2.2/stream-analytics-windows-2026-12-22-0954-utc.json), and [Function validation results](evidence/phase2.3/application-insights-validation-retry.json).
 - Phase 3. [Cosmos bulk load](evidence/phase3.1/bulk-upsert.txt), [RU benchmarks](evidence/phase3.1/ru-benchmarks.json), [ADX query results](evidence/phase3.2/adx-query-results.json), and [dashboard screenshot](evidence/phase3.3/product-ratings-sidebar-all-categories.jpg).
-- Phase 4. [Model evaluation](evidence/phase4.1/automl-evaluation.json), [validated JSON](evidence/phase4.2/validated-summary.json), [Content Safety decisions](evidence/phase4.3/content-safety-console.txt) and [GitHub Actions run 4](https://github.com/sanujana2007-collab/cw2-21204955-phase4-ci/actions/runs/52560149731).
+- Phase 4. [Model evaluation](evidence/phase4.1/automl-evaluation.json), [validated JSON](evidence/phase4.2/validated-summary.json), [Content Safety decisions](evidence/phase4.3/content-safety-console.txt) and [GitHub Actions run 5](https://github.com/sanujana2007-collab/cw2-21204955-phase4-ci/actions/runs/53139118083). The report cites [run 4](https://github.com/sanujana2007-collab/cw2-21204955-phase4-ci/actions/runs/52560149731), which passed the same checks.
 
-The benchmark and ADX evidence copies omit the service addresses. The measured results are preserved. Submit the technical report PDF and the 2–3 minute video with the Blackboard ZIP.
+The benchmark and ADX evidence copies omit the Azure service addresses. The measured results are preserved. The technical report PDF and 2–3 minute demo are part of the Blackboard submission.
