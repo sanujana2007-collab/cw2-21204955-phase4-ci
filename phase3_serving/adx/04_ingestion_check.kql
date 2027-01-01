@@ -1,0 +1,9 @@
+let unique_records = toscalar(ProductsSilver | distinct record_id | count);
+ProductsSilver
+| summarize ImportedRows = count(), Categories = make_set(category),
+            FirstEventUtc = min(event_timestamp), LastEventUtc = max(event_timestamp),
+            MissingRatings = countif(isnull(secondary_metric)),
+            MissingTimestamps = countif(isnull(event_timestamp))
+| extend DistinctRecordIds = unique_records
+| project ImportedRows, DistinctRecordIds, Categories, FirstEventUtc, LastEventUtc,
+          MissingRatings, MissingTimestamps

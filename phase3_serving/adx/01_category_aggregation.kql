@@ -1,0 +1,9 @@
+// Track ODD. Prices are in source price units and ratings use the 1–5 scale.
+ProductsSilver
+| where isnotempty(category) and isnotnull(primary_metric) and isnotnull(secondary_metric)
+| summarize Products = count(), PriceP95 = percentile(primary_metric, 95),
+            MeanSatisfaction = avg(secondary_metric) by category
+| project Category = category, Products, PriceP95 = round(PriceP95, 2),
+          PriceUnit = "source price units", MeanSatisfaction = round(MeanSatisfaction, 2),
+          SatisfactionUnit = "points (1–5)"
+| order by Category asc

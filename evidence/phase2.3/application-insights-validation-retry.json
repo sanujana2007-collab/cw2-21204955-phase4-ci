@@ -1,0 +1,26 @@
+{
+  "checkedAtUtc": "2026-12-22T10:31:19.0851040Z",
+  "workspace": "log-bda-cw2-21204955",
+  "sourceTable": "AppTraces",
+  "outcome": "All Azure trace rows match the uploaded fixtures and strict negative threshold",
+  "tests": [
+    {
+      "test": "threshold controls",
+      "blob": "phase2-3-controls-20261222T103042253.json",
+      "matchedRows": 3,
+      "warningAlerts": 1,
+      "nonAlertRows": 2,
+      "rejected": 0,
+      "operationId": "0bce258b531c4169d5269331d7773e12"
+    },
+    {
+      "test": "copy of verified ASA output",
+      "blob": "phase2-3-asa-20261222T103042253.json",
+      "matchedRows": 19,
+      "warningAlerts": 6,
+      "nonAlertRows": 13,
+      "rejected": 0,
+      "operationId": "f0c445e1f6a18709de2529dfe050ea7d"
+    }
+  ]
+}

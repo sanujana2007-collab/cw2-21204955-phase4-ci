@@ -1,0 +1,33 @@
+$schema: https://azuremlschemas.azureedge.net/latest/autoMLClassificationJob.schema.json
+type: automl
+task: classification
+experiment_name: cw2-purchase-intent
+display_name: PurchaseIntent group holdout - 15 minute cap
+description: Track ODD native records with category-brand groups held out for validation and testing.
+target_column_name: PurchaseIntent
+primary_metric: auc_weighted
+
+training_data:
+  type: mltable
+  path: ./automl_data/train
+validation_data:
+  type: mltable
+  path: ./automl_data/validation
+test_data:
+  type: mltable
+  path: ./automl_data/test
+
+compute: azureml:cw2-cpu
+limits:
+  timeout_minutes: 15
+  trial_timeout_minutes: 6
+  max_trials: 6
+  max_concurrent_trials: 1
+training:
+  allowed_training_algorithms:
+    - logistic_regression
+    - light_gbm
+    - random_forest
+  enable_model_explainability: true
+  enable_vote_ensemble: false
+  enable_stack_ensemble: false

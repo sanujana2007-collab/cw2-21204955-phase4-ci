@@ -1,0 +1,26 @@
+Replay start UTC: 2026-12-22T09:54:09.138677+00:00
+Expected input events: 300; sum of output EventVolume: 300
+Expected category/window groups: 19; output groups: 19
+Raw ADLS blobs validated: 1
+Window end UTC | Category | EventVolume | AvgMetricValue | MaxLatencyMs
+2026-12-22T09:54:10+00:00 | Laptops | 1 | 0.500000 | 386.4
+2026-12-22T09:54:10+00:00 | Smart Watches | 1 | -0.500000 | 196.1
+2026-12-22T09:54:10+00:00 | Smartphones | 5 | 0.000000 | 363.4
+2026-12-22T09:54:10+00:00 | Tablets | 2 | 0.500000 | 431.9
+2026-12-22T09:54:20+00:00 | Headphones | 20 | 0.250000 | 561.7
+2026-12-22T09:54:20+00:00 | Laptops | 14 | 0.035714 | 563.1
+2026-12-22T09:54:20+00:00 | Smart Watches | 25 | 0.060000 | 597.6
+2026-12-22T09:54:20+00:00 | Smartphones | 19 | 0.000000 | 576.0
+2026-12-22T09:54:20+00:00 | Tablets | 22 | 0.113636 | 586.0
+2026-12-22T09:54:30+00:00 | Headphones | 23 | -0.173913 | 568.2
+2026-12-22T09:54:30+00:00 | Laptops | 21 | -0.119048 | 566.0
+2026-12-22T09:54:30+00:00 | Smart Watches | 18 | 0.138889 | 565.3
+2026-12-22T09:54:30+00:00 | Smartphones | 22 | 0.136364 | 593.4
+2026-12-22T09:54:30+00:00 | Tablets | 16 | 0.218750 | 598.0
+2026-12-22T09:54:40+00:00 | Headphones | 28 | -0.178571 | 593.7
+2026-12-22T09:54:40+00:00 | Laptops | 13 | 0.269231 | 591.6
+2026-12-22T09:54:40+00:00 | Smart Watches | 12 | -0.125000 | 582.0
+2026-12-22T09:54:40+00:00 | Smartphones | 24 | -0.312500 | 579.6
+2026-12-22T09:54:40+00:00 | Tablets | 14 | 0.035714 | 500.3
+PASS: Every output row is newline-delimited JSON under the correct ADLS date/hour.
+PASS: Each category and 10-second event-time window matches the source-derived count, average and maximum.

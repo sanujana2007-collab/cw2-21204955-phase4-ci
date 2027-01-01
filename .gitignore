@@ -1,0 +1,13 @@
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+local.settings.json
+*.pem
+*.pfx
+*.publishsettings
+failed_events.jsonl
+mlruns/
+lakehouse/

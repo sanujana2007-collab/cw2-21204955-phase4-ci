@@ -1,0 +1,40 @@
+Live test of the unchanged producer against shopping-events
+Start UTC: 2026-12-22T09:35:12.669529+00:00
+Finish UTC: 2026-12-22T09:35:49.712062+00:00
+Elapsed wall-clock seconds including process startup: 37.05
+End-to-end server-acknowledged event rate: 8.10 events/s
+Python exit status: 0
+
+Replay start (UTC): 2026-12-22T09:35:13.628222+00:00
+ALL EVENTS ARE SIMULATED from the Kaggle rows; not an original clickstream.
+Batch sent: 10 events | total sent 10 | failed 0
+Batch sent: 10 events | total sent 20 | failed 0
+Batch sent: 10 events | total sent 30 | failed 0
+Batch sent: 10 events | total sent 40 | failed 0
+Batch sent: 10 events | total sent 50 | failed 0
+Batch sent: 10 events | total sent 60 | failed 0
+Batch sent: 10 events | total sent 70 | failed 0
+Batch sent: 10 events | total sent 80 | failed 0
+Batch sent: 10 events | total sent 90 | failed 0
+Batch sent: 10 events | total sent 100 | failed 0
+Batch sent: 10 events | total sent 110 | failed 0
+Batch sent: 10 events | total sent 120 | failed 0
+Batch sent: 10 events | total sent 130 | failed 0
+Batch sent: 10 events | total sent 140 | failed 0
+Batch sent: 10 events | total sent 150 | failed 0
+Batch sent: 10 events | total sent 160 | failed 0
+Batch sent: 10 events | total sent 170 | failed 0
+Batch sent: 10 events | total sent 180 | failed 0
+Batch sent: 10 events | total sent 190 | failed 0
+Batch sent: 10 events | total sent 200 | failed 0
+Batch sent: 10 events | total sent 210 | failed 0
+Batch sent: 10 events | total sent 220 | failed 0
+Batch sent: 10 events | total sent 230 | failed 0
+Batch sent: 10 events | total sent 240 | failed 0
+Batch sent: 10 events | total sent 250 | failed 0
+Batch sent: 10 events | total sent 260 | failed 0
+Batch sent: 10 events | total sent 270 | failed 0
+Batch sent: 10 events | total sent 280 | failed 0
+Batch sent: 10 events | total sent 290 | failed 0
+Batch sent: 10 events | total sent 300 | failed 0
+Finished. Sent: 300 | Failed: 0

@@ -1,0 +1,4 @@
+// The Track ODD Silver timestamps are simulated at one-minute intervals in UTC.
+ProductsSilver
+| summarize EventVolume = count() by DayUtc = bin(event_timestamp, 1d), Category = category
+| order by DayUtc asc, Category asc

@@ -1,0 +1,11 @@
+.create-merge table ProductsSilver (
+    record_id: string,
+    product_id: string,
+    category: string,
+    product_brand: string,
+    primary_metric: real,
+    secondary_metric: real,
+    target_label: int,
+    event_timestamp: datetime,
+    summary_context: string
+)

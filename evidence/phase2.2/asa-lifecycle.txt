@@ -1,0 +1,20 @@
+2026-12-22T09:53:06.0057112Z  Starting asa-bda-cw2-21204955 from Now (JobStartTime)
+2026-12-22T09:53:09.5706563Z  Job state: Starting
+2026-12-22T09:53:23.3343440Z  Job state: Starting
+2026-12-22T09:53:37.1654165Z  Job state: Starting
+2026-12-22T09:53:51.1023798Z  Job state: Starting
+2026-12-22T09:54:05.0535885Z  Job state: Running
+2026-12-22T09:54:47.8546560Z  Requesting job stop to deallocate streaming compute.
+2026-12-22T09:54:51.3433744Z  Post-test job state: Stopping
+2026-12-22T09:55:03.2109279Z  Post-test job state: Stopping
+2026-12-22T09:55:15.3462321Z  Post-test job state: Stopped
+2026-12-22T10:00:31.9420287Z  Replaying the same retained 300 events from CustomTime 2026-12-22T09:54:04.138Z. Blob verification mode: login.
+2026-12-22T10:00:35.6070394Z  Retained replay state: Starting
+2026-12-22T10:00:49.3340058Z  Retained replay state: Starting
+2026-12-22T10:01:03.1694801Z  Retained replay state: Starting
+2026-12-22T10:01:17.6879976Z  Retained replay state: Starting
+2026-12-22T10:01:31.4571209Z  Retained replay state: Running
+2026-12-22T10:01:35.2366654Z  Requesting stop following retained-event replay.
+2026-12-22T10:01:39.4165039Z  Final job state: Stopping
+2026-12-22T10:01:51.1386744Z  Final job state: Stopping
+2026-12-22T10:02:02.8566308Z  Final job state: Stopped

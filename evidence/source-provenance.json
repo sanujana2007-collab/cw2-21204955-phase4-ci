@@ -1,0 +1,21 @@
+{
+  "dataset": "Predict Consumer Electronics Sales Dataset",
+  "publisher": "rabieelkharoua",
+  "dataset_url": "https://www.kaggle.com/datasets/rabieelkharoua/consumer-electronics-sales-dataset/versions/1",
+  "published_version": 1,
+  "licence": "Attribution 4.0 International (CC BY 4.0)",
+  "publication_last_updated_utc": "2024-06-19T23:22:51.027Z",
+  "metadata_accessed_utc": "2026-12-23T13:37:32.6150827Z",
+  "local_csv": "data/raw/consumer_electronics_sales_data.csv",
+  "file_bytes_match_versioned_kaggle_download": true,
+  "sha256_of_both_csv_files": "0dae140074c01ed65de238de5214298f3fe15c3ea88d149f3f0a6242625f377e",
+  "rows": 9000,
+  "distinct_product_ids": 9000,
+  "blank_product_ids": 0,
+  "nonnumeric_product_ids": 0,
+  "purchase_intent_label_counts": { "0": 3902, "1": 5098 },
+  "native_columns": [
+    "ProductID", "ProductCategory", "ProductBrand", "ProductPrice", "CustomerAge",
+    "CustomerGender", "PurchaseFrequency", "CustomerSatisfaction", "PurchaseIntent"
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "verified_utc": "2026-12-22T15:11:42.144490+00:00",
+  "database": "GlobalMartADX",
+  "table": "ProductsSilver",
+  "import_verification": {
+    "activity_id": "fbbf6f9f-727e-46b5-bda1-7454b2935681",
+    "rows": [
+      {
+        "ImportedRows": 9000,
+        "DistinctRecordIds": 9000,
+        "Categories": [
+          "Smartphones",
+          "Smart Watches",
+          "Tablets",
+          "Laptops",
+          "Headphones"
+        ],
+        "FirstEventUtc": "2026-01-01T00:00:00Z",
+        "LastEventUtc": "2026-01-07T05:59:00Z",
+        "MissingRatings": 0,
+        "MissingTimestamps": 0
+      }
+    ]
+  },
+  "category_aggregation": {
+    "activity_id": "8cbaa794-e2d7-48f7-8cf0-42092c4fe640",
+    "rows": [
+      {
+        "Category": "Headphones",
+        "Products": 1738,
+        "PriceP95": 2858.69,
+        "PriceUnit": "source price units",
+        "MeanSatisfaction": 3.0,
+        "SatisfactionUnit": "points (1–5)"
+      },
+      {
+        "Category": "Laptops",
+        "Products": 1842,
+        "PriceP95": 2858.62,
+        "PriceUnit": "source price units",
+        "MeanSatisfaction": 3.0,
+        "SatisfactionUnit": "points (1–5)"
+      },
+      {
+        "Category": "Smart Watches",
+        "Products": 1810,
+        "PriceP95": 2852.87,
+        "PriceUnit": "source price units",
+        "MeanSatisfaction": 3.0,
+        "SatisfactionUnit": "points (1–5)"
+      },
+      {
+        "Category": "Smartphones",
+        "Products": 1841,
+        "PriceP95": 2819.11,
+        "PriceUnit": "source price units",
+        "MeanSatisfaction": 3.0,
+        "SatisfactionUnit": "points (1–5)"
+      },
+      {
+        "Category": "Tablets",
+        "Products": 1769,
+        "PriceP95": 2835.43,
+        "PriceUnit": "source price units",
+        "MeanSatisfaction": 2.99,
+        "SatisfactionUnit": "points (1–5)"
+      }
+    ]
+  },
+  "context_search_preview": {
+    "activity_id": "a9310a81-a196-4097-bc24-e387f1210bbe",
+    "rows": [
+      {
+        "ProductId": "5875",
+        "Category": "Smart Watches",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5875 is a Smart Watches from Samsung, priced at 980.39, customer satisfaction 2 out of 5."
+      },
+      {
+        "ProductId": "5876",
+        "Category": "Tablets",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5876 is a Tablets from Samsung, priced at 2606.72, customer satisfaction 5 out of 5."
+      },
+      {
+        "ProductId": "5877",
+        "Category": "Smartphones",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5877 is a Smartphones from Samsung, priced at 870.40, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5878",
+        "Category": "Tablets",
+        "Brand": "Sony",
+        "GeneratedSummary": "Generated summary: product 5878 is a Tablets from Sony, priced at 1798.96, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5879",
+        "Category": "Smartphones",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5879 is a Smartphones from Samsung, priced at 373.15, customer satisfaction 1 out of 5."
+      },
+      {
+        "ProductId": "5880",
+        "Category": "Smartphones",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5880 is a Smartphones from Samsung, priced at 2330.04, customer satisfaction 5 out of 5."
+      },
+      {
+        "ProductId": "5886",
+        "Category": "Tablets",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5886 is a Tablets from Samsung, priced at 1297.37, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5887",
+        "Category": "Headphones",
+        "Brand": "Sony",
+        "GeneratedSummary": "Generated summary: product 5887 is a Headphones from Sony, priced at 1756.84, customer satisfaction 5 out of 5."
+      },
+      {
+        "ProductId": "5890",
+        "Category": "Tablets",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5890 is a Tablets from Samsung, priced at 2388.50, customer satisfaction 4 out of 5."
+      },
+      {
+        "ProductId": "5893",
+        "Category": "Smart Watches",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5893 is a Smart Watches from Samsung, priced at 2441.43, customer satisfaction 5 out of 5."
+      },
+      {
+        "ProductId": "5900",
+        "Category": "Tablets",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5900 is a Tablets from Samsung, priced at 2158.44, customer satisfaction 4 out of 5."
+      },
+      {
+        "ProductId": "5912",
+        "Category": "Laptops",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5912 is a Laptops from Samsung, priced at 322.67, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5913",
+        "Category": "Smart Watches",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5913 is a Smart Watches from Samsung, priced at 688.26, customer satisfaction 2 out of 5."
+      },
+      {
+        "ProductId": "5919",
+        "Category": "Smartphones",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5919 is a Smartphones from Samsung, priced at 660.13, customer satisfaction 1 out of 5."
+      },
+      {
+        "ProductId": "5920",
+        "Category": "Tablets",
+        "Brand": "Sony",
+        "GeneratedSummary": "Generated summary: product 5920 is a Tablets from Sony, priced at 1568.82, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5921",
+        "Category": "Laptops",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5921 is a Laptops from Samsung, priced at 2164.42, customer satisfaction 3 out of 5."
+      },
+      {
+        "ProductId": "5922",
+        "Category": "Smart Watches",
+        "Brand": "Sony",
+        "GeneratedSummary": "Generated summary: product 5922 is a Smart Watches from Sony, priced at 364.19, customer satisfaction 4 out of 5."
+      },
+      {
+        "ProductId": "5924",
+        "Category": "Laptops",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5924 is a Laptops from Samsung, priced at 1172.25, customer satisfaction 2 out of 5."
+      },
+      {
+        "ProductId": "5926",
+        "Category": "Smart Watches",
+        "Brand": "Sony",
+        "GeneratedSummary": "Generated summary: product 5926 is a Smart Watches from Sony, priced at 1283.70, customer satisfaction 4 out of 5."
+      },
+      {
+        "ProductId": "5929",
+        "Category": "Smart Watches",
+        "Brand": "Samsung",
+        "GeneratedSummary": "Generated summary: product 5929 is a Smart Watches from Samsung, priced at 551.49, customer satisfaction 4 out of 5."
+      }
+    ]
+  },
+  "context_search_total": {
+    "activity_id": "9c9b0ce7-39cc-4739-9d31-cec67cd0299b",
+    "rows": [
+      {
+        "Count": 3644
+      }
+    ]
+  },
+  "daily_category_volume": {
+    "activity_id": "00a9bbda-41f8-4797-ba54-76e375f7d480",
+    "rows": [
+      {
+        "DayUtc": "2026-01-01T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 271
+      },
+      {
+        "DayUtc": "2026-01-01T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 300
+      },
+      {
+        "DayUtc": "2026-01-01T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 291
+      },
+      {
+        "DayUtc": "2026-01-01T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 312
+      },
+      {
+        "DayUtc": "2026-01-01T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 266
+      },
+      {
+        "DayUtc": "2026-01-02T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 273
+      },
+      {
+        "DayUtc": "2026-01-02T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 302
+      },
+      {
+        "DayUtc": "2026-01-02T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 283
+      },
+      {
+        "DayUtc": "2026-01-02T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 292
+      },
+      {
+        "DayUtc": "2026-01-02T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 290
+      },
+      {
+        "DayUtc": "2026-01-03T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 272
+      },
+      {
+        "DayUtc": "2026-01-03T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 299
+      },
+      {
+        "DayUtc": "2026-01-03T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 292
+      },
+      {
+        "DayUtc": "2026-01-03T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 278
+      },
+      {
+        "DayUtc": "2026-01-03T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 299
+      },
+      {
+        "DayUtc": "2026-01-04T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 307
+      },
+      {
+        "DayUtc": "2026-01-04T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 256
+      },
+      {
+        "DayUtc": "2026-01-04T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 308
+      },
+      {
+        "DayUtc": "2026-01-04T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 304
+      },
+      {
+        "DayUtc": "2026-01-04T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 265
+      },
+      {
+        "DayUtc": "2026-01-05T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 273
+      },
+      {
+        "DayUtc": "2026-01-05T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 299
+      },
+      {
+        "DayUtc": "2026-01-05T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 256
+      },
+      {
+        "DayUtc": "2026-01-05T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 312
+      },
+      {
+        "DayUtc": "2026-01-05T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 300
+      },
+      {
+        "DayUtc": "2026-01-06T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 286
+      },
+      {
+        "DayUtc": "2026-01-06T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 296
+      },
+      {
+        "DayUtc": "2026-01-06T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 303
+      },
+      {
+        "DayUtc": "2026-01-06T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 274
+      },
+      {
+        "DayUtc": "2026-01-06T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 281
+      },
+      {
+        "DayUtc": "2026-01-07T00:00:00Z",
+        "Category": "Headphones",
+        "EventVolume": 56
+      },
+      {
+        "DayUtc": "2026-01-07T00:00:00Z",
+        "Category": "Laptops",
+        "EventVolume": 90
+      },
+      {
+        "DayUtc": "2026-01-07T00:00:00Z",
+        "Category": "Smart Watches",
+        "EventVolume": 77
+      },
+      {
+        "DayUtc": "2026-01-07T00:00:00Z",
+        "Category": "Smartphones",
+        "EventVolume": 69
+      },
+      {
+        "DayUtc": "2026-01-07T00:00:00Z",
+        "Category": "Tablets",
+        "EventVolume": 68
+      }
+    ]
+  }
+}

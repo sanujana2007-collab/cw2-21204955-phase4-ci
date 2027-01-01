@@ -1,0 +1,6 @@
+pyspark==3.5.3
+delta-spark==3.2.1
+azure-eventhub==5.15.1
+-r phase2_streaming/blob_validation/requirements.txt
+-r phase3_serving/requirements-dashboard.txt
+-r phase4_mlops/requirements-evaluate.txt

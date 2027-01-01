@@ -1,0 +1,14 @@
+{
+  "run_id": "cw2-purchase-intent-v1_0",
+  "source": "Azure ML Studio Responsible AI (preview), Aggregate feature importance, All data cohort",
+  "class_importance_weights": "Average absolute importance across classes (Studio default)",
+  "feature_importance": {
+    "CustomerSatisfaction": 1.789934344286866,
+    "CustomerGender": 1.6949877278102419,
+    "CustomerAge": 1.3309867853765176,
+    "ProductPrice": 0.18963809613982355,
+    "PurchaseFrequency": 0.1810479791010108,
+    "ProductBrand": 0.043066730672308026,
+    "ProductCategory": 0.038317284784157184
+  }
+}

@@ -1,0 +1,12 @@
+Started 2026-12-22T14:46:04.300241+00:00
+Upserting 1000 Silver documents with concurrency 16
+Confirmed 128/1000 upserts
+Confirmed 256/1000 upserts
+Confirmed 384/1000 upserts
+Confirmed 512/1000 upserts
+Confirmed 640/1000 upserts
+Confirmed 768/1000 upserts
+Confirmed 896/1000 upserts
+Confirmed 1000/1000 upserts
+Completed 1000 upserts in 9.77 seconds
+SDK-reported total write charge: 7430.00 RU

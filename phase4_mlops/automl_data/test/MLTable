@@ -1,0 +1,8 @@
+$schema: https://azuremlschemas.azureedge.net/latest/MLTable.schema.json
+paths:
+  - file: ./records.csv
+transformations:
+  - read_delimited:
+      delimiter: ','
+      header: all_files_same_headers
+      infer_column_types: true

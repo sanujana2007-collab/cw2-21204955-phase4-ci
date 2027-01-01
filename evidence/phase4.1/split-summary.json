@@ -1,0 +1,165 @@
+{
+  "source_file": "consumer_electronics_sales_data.csv",
+  "source_sha256": "0dae140074c01ed65de238de5214298f3fe15c3ea88d149f3f0a6242625f377e",
+  "native_observations": 9000,
+  "native_unique_product_ids": 9000,
+  "target": "PurchaseIntent",
+  "features": [
+    "ProductCategory",
+    "ProductBrand",
+    "ProductPrice",
+    "CustomerAge",
+    "CustomerGender",
+    "PurchaseFrequency",
+    "CustomerSatisfaction"
+  ],
+  "class_counts": {
+    "0": 3902,
+    "1": 5098
+  },
+  "group_key": [
+    "ProductCategory",
+    "ProductBrand"
+  ],
+  "group_count": 25,
+  "fold_seed": 21204955,
+  "groups_shared_between_splits": 0,
+  "splits": {
+    "train": {
+      "rows": 5358,
+      "class_counts": {
+        "0": 2309,
+        "1": 3049
+      },
+      "positive_fraction": 0.569056,
+      "group_count": 15,
+      "groups": [
+        {
+          "ProductCategory": "Headphones",
+          "ProductBrand": "HP"
+        },
+        {
+          "ProductCategory": "Headphones",
+          "ProductBrand": "Other Brands"
+        },
+        {
+          "ProductCategory": "Headphones",
+          "ProductBrand": "Sony"
+        },
+        {
+          "ProductCategory": "Laptops",
+          "ProductBrand": "Apple"
+        },
+        {
+          "ProductCategory": "Laptops",
+          "ProductBrand": "Other Brands"
+        },
+        {
+          "ProductCategory": "Laptops",
+          "ProductBrand": "Sony"
+        },
+        {
+          "ProductCategory": "Smart Watches",
+          "ProductBrand": "Apple"
+        },
+        {
+          "ProductCategory": "Smart Watches",
+          "ProductBrand": "HP"
+        },
+        {
+          "ProductCategory": "Smart Watches",
+          "ProductBrand": "Samsung"
+        },
+        {
+          "ProductCategory": "Smartphones",
+          "ProductBrand": "Apple"
+        },
+        {
+          "ProductCategory": "Smartphones",
+          "ProductBrand": "Other Brands"
+        },
+        {
+          "ProductCategory": "Smartphones",
+          "ProductBrand": "Samsung"
+        },
+        {
+          "ProductCategory": "Tablets",
+          "ProductBrand": "HP"
+        },
+        {
+          "ProductCategory": "Tablets",
+          "ProductBrand": "Samsung"
+        },
+        {
+          "ProductCategory": "Tablets",
+          "ProductBrand": "Sony"
+        }
+      ],
+      "csv_sha256": "73431c956795c90ce31eb8faa55e449740ffb3906c7341e4cc4c99b0d8126a77"
+    },
+    "validation": {
+      "rows": 1815,
+      "class_counts": {
+        "0": 785,
+        "1": 1030
+      },
+      "positive_fraction": 0.567493,
+      "group_count": 5,
+      "groups": [
+        {
+          "ProductCategory": "Headphones",
+          "ProductBrand": "Apple"
+        },
+        {
+          "ProductCategory": "Laptops",
+          "ProductBrand": "Samsung"
+        },
+        {
+          "ProductCategory": "Smart Watches",
+          "ProductBrand": "Sony"
+        },
+        {
+          "ProductCategory": "Smartphones",
+          "ProductBrand": "HP"
+        },
+        {
+          "ProductCategory": "Tablets",
+          "ProductBrand": "Other Brands"
+        }
+      ],
+      "csv_sha256": "fbd35e82316e9ec3c20f402b857bfc5704414bc964368f3b4c1669bf2652da17"
+    },
+    "test": {
+      "rows": 1827,
+      "class_counts": {
+        "0": 808,
+        "1": 1019
+      },
+      "positive_fraction": 0.557745,
+      "group_count": 5,
+      "groups": [
+        {
+          "ProductCategory": "Headphones",
+          "ProductBrand": "Samsung"
+        },
+        {
+          "ProductCategory": "Laptops",
+          "ProductBrand": "HP"
+        },
+        {
+          "ProductCategory": "Smart Watches",
+          "ProductBrand": "Other Brands"
+        },
+        {
+          "ProductCategory": "Smartphones",
+          "ProductBrand": "Sony"
+        },
+        {
+          "ProductCategory": "Tablets",
+          "ProductBrand": "Apple"
+        }
+      ],
+      "csv_sha256": "6fc203eaa544aad1024fbd120feae89b334c017f8ef62569746008e109ef8b55"
+    }
+  }
+}

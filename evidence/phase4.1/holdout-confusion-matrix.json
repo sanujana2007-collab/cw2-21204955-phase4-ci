@@ -1,0 +1,20 @@
+{
+  "schema_type": "confusion_matrix",
+  "schema_version": "1.0.0",
+  "data": {
+    "class_labels": [
+      "False",
+      "True"
+    ],
+    "matrix": [
+      [
+        756,
+        52
+      ],
+      [
+        26,
+        993
+      ]
+    ]
+  }
+}

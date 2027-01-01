@@ -1,0 +1,25 @@
+{
+  "delta_version": 0,
+  "first_product_id": "5874",
+  "last_product_id": "6873",
+  "sample_category_counts": {
+    "Headphones": 210,
+    "Laptops": 207,
+    "Smart Watches": 194,
+    "Smartphones": 212,
+    "Tablets": 177
+  },
+  "sample_distinct_product_ids": 1000,
+  "sample_documents": 1000,
+  "selection": "Ascending numeric product_id, limited to the requested sample size",
+  "silver_category_counts": {
+    "Headphones": 1738,
+    "Laptops": 1842,
+    "Smart Watches": 1810,
+    "Smartphones": 1841,
+    "Tablets": 1769
+  },
+  "silver_distinct_product_ids": 9000,
+  "silver_rows": 9000,
+  "source": "lakehouse/silver/electronics_sales"
+}

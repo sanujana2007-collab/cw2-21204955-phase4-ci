@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-12-22T14:46:34.779682+00:00",
+  "database": "globalmart",
+  "container": "products",
+  "partition_key_path": "/product_id",
+  "cosmos_sdk_version": "4.17.2",
+  "verified_live_documents": 1000,
+  "query_max_item_count": 100,
+  "charge_header": "x-ms-request-charge",
+  "benchmarks": [
+    {
+      "operation": "Point read",
+      "partition_key": "5874",
+      "query": null,
+      "parameters": {
+        "id": "5874"
+      },
+      "items_returned": 1,
+      "request_charges_ru": [
+        1.0
+      ],
+      "total_ru": 1.0
+    },
+    {
+      "operation": "Projected single-partition query",
+      "partition_key": "5874",
+      "query": "SELECT c.id, c.product_id, c.secondary_metric FROM c WHERE c.product_id = @product_id",
+      "parameters": [
+        {
+          "name": "@product_id",
+          "value": "5874"
+        }
+      ],
+      "items_returned": 1,
+      "request_charges_ru": [
+        2.82
+      ],
+      "total_ru": 2.82
+    },
+    {
+      "operation": "Cross-partition secondary_metric query",
+      "partition_key": null,
+      "query": "SELECT c.id, c.product_id, c.secondary_metric FROM c WHERE c.secondary_metric <= @threshold",
+      "parameters": [
+        {
+          "name": "@threshold",
+          "value": 2
+        }
+      ],
+      "items_returned": 400,
+      "request_charges_ru": [
+        5.32,
+        5.22,
+        5.22,
+        5.22
+      ],
+      "total_ru": 20.98
+    }
+  ]
+}

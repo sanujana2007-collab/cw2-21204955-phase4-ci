@@ -1,0 +1,8 @@
+// Case-insensitive whole-term search over the generated Silver summaries.
+// The first 20 matches by numeric product ID are shown for inspection.
+ProductsSilver
+| where summary_context has_any ("Samsung", "Sony")
+| project ProductId = product_id, Category = category, Brand = product_brand,
+          GeneratedSummary = summary_context
+| order by tolong(ProductId) asc
+| take 20

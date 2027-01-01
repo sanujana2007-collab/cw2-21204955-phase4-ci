@@ -1,0 +1,62 @@
+{
+  "key_findings": [
+    {
+      "topic": "price",
+      "summary": "The prices for Samsung smart watches in this sample vary widely, ranging from just above five hundred to nearly twenty eight hundred source price units, with an average price just under eighteen hundred source price units.",
+      "evidence_fields": [
+        "price_max",
+        "price_mean",
+        "price_min"
+      ]
+    },
+    {
+      "topic": "satisfaction",
+      "summary": "Customer satisfaction with these Samsung smart watches is low on average, slightly above two and a half out of five.",
+      "evidence_fields": [
+        "mean_satisfaction_out_of_5"
+      ]
+    },
+    {
+      "topic": "purchase_intent",
+      "summary": "Purchase intent is positive in only four out of ten sample instances, indicating less than half show intent to buy.",
+      "evidence_fields": [
+        "intent_positive_count",
+        "intent_positive_rate",
+        "record_count"
+      ]
+    }
+  ],
+  "evidence_fields": {
+    "selected_product_id": "5875",
+    "product_ids": [
+      "5875",
+      "5893",
+      "5913",
+      "5929",
+      "5930",
+      "5945",
+      "5966",
+      "6011",
+      "6016",
+      "6019"
+    ],
+    "product_category": "Smart Watches",
+    "product_brand": "Samsung",
+    "record_count": 10,
+    "price_min": 551.49,
+    "price_max": 2782.65,
+    "price_mean": 1798.51,
+    "price_unit": "source price units",
+    "mean_satisfaction_out_of_5": 2.6,
+    "intent_positive_count": 4,
+    "intent_positive_rate": 0.4
+  },
+  "recommended_action": {
+    "action": "Analyze the factors influencing low customer satisfaction and relatively modest purchase intent among Samsung smart watches to identify potential improvements.",
+    "evidence_fields": [
+      "mean_satisfaction_out_of_5",
+      "intent_positive_count",
+      "intent_positive_rate"
+    ]
+  }
+}

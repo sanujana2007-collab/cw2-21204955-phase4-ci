@@ -1,0 +1,123 @@
+{
+  "parent_job": {
+    "id": "cw2-purchase-intent-v1",
+    "status": "Completed",
+    "limits": {
+      "enable_early_termination": true,
+      "max_concurrent_trials": 1,
+      "max_cores_per_trial": -1,
+      "max_nodes": 1,
+      "max_trials": 6,
+      "timeout_minutes": 15,
+      "trial_timeout_minutes": 6
+    },
+    "start_utc": "2026-12-22T15:41:58.381000+00:00",
+    "end_utc": "2026-12-22T15:51:34.311000+00:00",
+    "elapsed_seconds": 575.93
+  },
+  "champion": {
+    "id": "cw2-purchase-intent-v1_0",
+    "pipeline": "MaxAbsScaler, LightGBM",
+    "validation_roc_auc_weighted": 0.9532892214457981,
+    "validation_f1_weighted": 0.9487485379387982
+  },
+  "training_trials": [
+    {
+      "id": "cw2-purchase-intent-v1_0",
+      "algorithm": "LightGBM",
+      "validation_roc_auc_weighted": 0.9532892214457981,
+      "validation_f1_weighted": 0.9487485379387982,
+      "finished": true
+    },
+    {
+      "id": "cw2-purchase-intent-v1_1",
+      "algorithm": "RandomForest",
+      "validation_roc_auc_weighted": 0.9352952816770763,
+      "validation_f1_weighted": 0.8963778243577244,
+      "finished": true
+    },
+    {
+      "id": "cw2-purchase-intent-v1_2",
+      "algorithm": "LightGBM",
+      "validation_roc_auc_weighted": 0.9475289097767609,
+      "validation_f1_weighted": 0.9470827859966295,
+      "finished": true
+    },
+    {
+      "id": "cw2-purchase-intent-v1_3",
+      "algorithm": "RandomForest",
+      "validation_roc_auc_weighted": 0.9213041865067096,
+      "validation_f1_weighted": 0.8654805561349852,
+      "finished": true
+    },
+    {
+      "id": "cw2-purchase-intent-v1_4",
+      "algorithm": "RandomForest",
+      "validation_roc_auc_weighted": 0.9403308391565148,
+      "validation_f1_weighted": 0.8796609847484101,
+      "finished": true
+    },
+    {
+      "id": "cw2-purchase-intent-v1_5",
+      "algorithm": "LightGBM",
+      "validation_roc_auc_weighted": 0.9025650856471461,
+      "validation_f1_weighted": 0.846683057471802,
+      "finished": true
+    }
+  ],
+  "holdout": {
+    "run_id": "5585855b-ca06-4072-99e0-885618b7cf78",
+    "rows": 1827,
+    "roc_auc_binary": 0.9550653912299965,
+    "f1_purchase_intent_1": 0.9622093023255814,
+    "f1_weighted": 0.9572268983145653,
+    "accuracy": 0.9573070607553367,
+    "precision_purchase_intent_1": 0.9502392344497608,
+    "recall_purchase_intent_1": 0.9744847890088322,
+    "confusion_matrix_actual_rows_predicted_columns": [
+      [
+        756,
+        52
+      ],
+      [
+        26,
+        993
+      ]
+    ],
+    "label_order": [
+      0,
+      1
+    ],
+    "start_utc": "2026-12-22T15:53:07.426000+00:00",
+    "end_utc": "2026-12-22T15:53:40.555000+00:00",
+    "elapsed_seconds": 33.129,
+    "prediction_export_check": {
+      "matched_original_holdout_rows": 1827,
+      "roc_auc_recomputed": 0.9550653912299965,
+      "recomputed_confusion_matrix": [
+        [
+          756,
+          52
+        ],
+        [
+          26,
+          993
+        ]
+      ]
+    }
+  },
+  "feature_importance": {
+    "run_id": "cw2-purchase-intent-v1_0",
+    "source": "Azure ML Studio Responsible AI (preview), Aggregate feature importance, All data cohort",
+    "class_importance_weights": "Average absolute importance across classes (Studio default)",
+    "feature_importance": {
+      "CustomerSatisfaction": 1.789934344286866,
+      "CustomerGender": 1.6949877278102419,
+      "CustomerAge": 1.3309867853765176,
+      "ProductPrice": 0.18963809613982355,
+      "PurchaseFrequency": 0.1810479791010108,
+      "ProductBrand": 0.043066730672308026,
+      "ProductCategory": 0.038317284784157184
+    }
+  }
+}

@@ -1,0 +1,260 @@
+Invalid switch - "Users".
+:: loading settings :: url = jar:file:/C:/Users/User/Downloads/CW2_21204955/.venv311/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\User\.ivy2\cache
+The jars for the packages stored in: C:\Users\User\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-325e7549-f617-4ccb-be85-0d5c0ec7670e;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 167ms :: artifacts dl 10ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-325e7549-f617-4ccb-be85-0d5c0ec7670e
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/5ms)
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+
+[Stage 3:>                                                         (0 + 4) / 50]
+
+[Stage 3:=>                                                        (1 + 4) / 50]
+
+[Stage 3:========>                                                 (7 + 4) / 50]
+
+[Stage 3:=================>                                       (15 + 4) / 50]
+
+[Stage 3:==========================>                              (23 + 4) / 50]
+
+[Stage 3:===================================>                     (31 + 4) / 50]
+
+[Stage 3:============================================>            (39 + 4) / 50]
+
+[Stage 3:=====================================================>   (47 + 3) / 50]
+
+                                                                                
+Silver rows: 9000
+
+[Stage 8:============================>                            (25 + 4) / 50]
+
+[Stage 8:============================================>            (39 + 4) / 50]
+
+                                                                                
+
+[Stage 14:>                                                         (0 + 3) / 3]
+
+[Stage 15:>                                                         (0 + 3) / 3]
+
+[Stage 15:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+Low-satisfaction records: 3589
+Groups (category x brand): 25
+RDD and DataFrame results identical: True
+
+Top 10 groups:
+   ('Smartphones', 'Sony') 179
+   ('Smart Watches', 'Samsung') 164
+   ('Laptops', 'HP') 164
+   ('Smartphones', 'HP') 155
+   ('Smartphones', 'Samsung') 150
+   ('Tablets', 'Samsung') 150
+   ('Tablets', 'HP') 149
+   ('Laptops', 'Sony') 149
+   ('Laptops', 'Samsung') 148
+   ('Headphones', 'Other Brands') 146
+
+==================== RDD LINEAGE (toDebugString) ====================
+(3) PythonRDD[56] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[55] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[54] at partitionBy at <unknown>:0 []
+ +-(3) PairwiseRDD[53] at reduceByKey at C:/Users/User/Downloads/CW2_21204955/phase1_lakehouse/05_plans.py:25 []
+    |  PythonRDD[52] at reduceByKey at C:/Users/User/Downloads/CW2_21204955/phase1_lakehouse/05_plans.py:25 []
+    |  MapPartitionsRDD[37] at javaToPython at <unknown>:0 []
+    |  MapPartitionsRDD[36] at javaToPython at <unknown>:0 []
+    |  SQLExecutionRDD[35] at javaToPython at <unknown>:0 []
+    |  MapPartitionsRDD[34] at javaToPython at <unknown>:0 []
+    |  MapPartitionsRDD[33] at javaToPython at <unknown>:0 []
+    |  FileScanRDD[32] at javaToPython at <unknown>:0 []
+
+============ DATAFRAME PLAN: explain(extended=True) ============
+== Parsed Logical Plan ==
+'Aggregate ['category, 'ProductBrand], ['category, 'ProductBrand, count(1) AS count#481L]
++- Filter (secondary_metric#65 <= cast(2 as double))
+   +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,ingest_timestamp#57,source_file#58,source_dataset#59,row_position#60,record_id#61,product_id#62,category#63,primary_metric#64,secondary_metric#65,target_label#66,event_timestamp#67,summary_context#68,scd_value#69] parquet
+
+== Analyzed Logical Plan ==
+category: string, ProductBrand: string, count: bigint
+Aggregate [category#63, ProductBrand#50], [category#63, ProductBrand#50, count(1) AS count#481L]
++- Filter (secondary_metric#65 <= cast(2 as double))
+   +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,ingest_timestamp#57,source_file#58,source_dataset#59,row_position#60,record_id#61,product_id#62,category#63,primary_metric#64,secondary_metric#65,target_label#66,event_timestamp#67,summary_context#68,scd_value#69] parquet
+
+== Optimized Logical Plan ==
+Aggregate [category#63, ProductBrand#50], [category#63, ProductBrand#50, count(1) AS count#481L]
++- Project [ProductBrand#50, category#63]
+   +- Filter (isnotnull(secondary_metric#65) AND (secondary_metric#65 <= 2.0))
+      +- Relation [ProductID#48,ProductCategory#49,ProductBrand#50,ProductPrice#51,CustomerAge#52,CustomerGender#53,PurchaseFrequency#54,CustomerSatisfaction#55,PurchaseIntent#56,ingest_timestamp#57,source_file#58,source_dataset#59,row_position#60,record_id#61,product_id#62,category#63,primary_metric#64,secondary_metric#65,target_label#66,event_timestamp#67,summary_context#68,scd_value#69] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[category#63, ProductBrand#50], functions=[count(1)], output=[category#63, ProductBrand#50, count#481L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 0
+         +- Exchange hashpartitioning(category#63, ProductBrand#50, 200), ENSURE_REQUIREMENTS, [plan_id=273]
+            +- *(1) HashAggregate(keys=[category#63, ProductBrand#50], functions=[partial_count(1)], output=[category#63, ProductBrand#50, count#1207L])
+               +- *(1) Project [ProductBrand#50, category#63]
+                  +- *(1) Filter (isnotnull(secondary_metric#65) AND (secondary_metric#65 <= 2.0))
+                     +- *(1) ColumnarToRow
+                        +- FileScan parquet [ProductBrand#50,secondary_metric#65,category#63] Batched: true, DataFilters: [isnotnull(secondary_metric#65), (secondary_metric#65 <= 2.0)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/C:/Users/User/.codex/visualizations/2026/12/22/01a29cdf-6b6..., PartitionFilters: [], PushedFilters: [IsNotNull(secondary_metric), LessThanOrEqual(secondary_metric,2.0)], ReadSchema: struct<ProductBrand:string,secondary_metric:double>
++- == Initial Plan ==
+   HashAggregate(keys=[category#63, ProductBrand#50], functions=[count(1)], output=[category#63, ProductBrand#50, count#481L])
+   +- Exchange hashpartitioning(category#63, ProductBrand#50, 200), ENSURE_REQUIREMENTS, [plan_id=251]
+      +- HashAggregate(keys=[category#63, ProductBrand#50], functions=[partial_count(1)], output=[category#63, ProductBrand#50, count#1207L])
+         +- Project [ProductBrand#50, category#63]
+            +- Filter (isnotnull(secondary_metric#65) AND (secondary_metric#65 <= 2.0))
+               +- FileScan parquet [ProductBrand#50,secondary_metric#65,category#63] Batched: true, DataFilters: [isnotnull(secondary_metric#65), (secondary_metric#65 <= 2.0)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/C:/Users/User/.codex/visualizations/2026/12/22/01a29cdf-6b6..., PartitionFilters: [], PushedFilters: [IsNotNull(secondary_metric), LessThanOrEqual(secondary_metric,2.0)], ReadSchema: struct<ProductBrand:string,secondary_metric:double>
+
+
+[Stage 21:>                                                         (0 + 3) / 3]
+
+[Stage 22:>                                                         (0 + 3) / 3]
+
+                                                                                
+
+[Stage 23:>                                                         (0 + 3) / 3]
+
+[Stage 23:======================================>                   (2 + 1) / 3]
+
+[Stage 24:>                                                         (0 + 3) / 3]
+
+[Stage 24:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+[Stage 25:>                                                         (0 + 3) / 3]
+
+[Stage 25:======================================>                   (2 + 1) / 3]
+
+[Stage 26:>                                                         (0 + 3) / 3]
+
+[Stage 26:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+[Stage 27:>                                                         (0 + 3) / 3]
+
+[Stage 27:======================================>                   (2 + 1) / 3]
+
+[Stage 28:>                                                         (0 + 3) / 3]
+
+[Stage 28:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+[Stage 29:>                                                         (0 + 3) / 3]
+
+[Stage 29:======================================>                   (2 + 1) / 3]
+
+[Stage 30:>                                                         (0 + 3) / 3]
+
+[Stage 30:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+[Stage 31:>                                                         (0 + 3) / 3]
+
+[Stage 32:>                                                         (0 + 3) / 3]
+
+[Stage 32:======================================>                   (2 + 1) / 3]
+
+                                                                                
+
+==================== RUNTIME (average of 5 runs) ====================
+RDD       : 4.845 seconds
+DataFrame : 0.031 seconds
+
+Spark UI is open now: go to http://localhost:4040 in your browser,
+open the Jobs tab, click a job, and screenshot the stages.
+Press Enter here when you are finished to close Spark... 
+Saved 23 Spark jobs records for local-1797931694533
+Saved 45 Spark stages records for local-1797931694533
+26/12/22 15:03:37 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\User\.codex\visualizations\2026\12\22\01a29cdf-6b64-7ea1-9632-16c2ae09f41e\phase1-live-evidence\spark-42c4eb5c-9b5d-4567-8192-bcd3dc1f30dd\userFiles-b6353b55-53d8-4338-92da-a4b973b1f438
+java.io.IOException: Failed to delete: C:\Users\User\.codex\visualizations\2026\12\22\01a29cdf-6b64-7ea1-9632-16c2ae09f41e\phase1-live-evidence\spark-42c4eb5c-9b5d-4567-8192-bcd3dc1f30dd\userFiles-b6353b55-53d8-4338-92da-a4b973b1f438\org.antlr_antlr4-runtime-4.9.3.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
+	at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
+	at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
+	at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+26/12/22 15:03:37 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\User\.codex\visualizations\2026\12\22\01a29cdf-6b64-7ea1-9632-16c2ae09f41e\phase1-live-evidence\spark-42c4eb5c-9b5d-4567-8192-bcd3dc1f30dd
+java.io.IOException: Failed to delete: C:\Users\User\.codex\visualizations\2026\12\22\01a29cdf-6b64-7ea1-9632-16c2ae09f41e\phase1-live-evidence\spark-42c4eb5c-9b5d-4567-8192-bcd3dc1f30dd\userFiles-b6353b55-53d8-4338-92da-a4b973b1f438\org.antlr_antlr4-runtime-4.9.3.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
+	at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
+	at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
+	at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
+	at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
+	at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
+	at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+SUCCESS: The process with PID 29180 (child process of PID 1972) has been terminated.
+SUCCESS: The process with PID 1972 (child process of PID 34936) has been terminated.
+SUCCESS: The process with PID 34936 (child process of PID 24864) has been terminated.

@@ -1,0 +1,10 @@
+traces
+| extend payload = parse_json(message)
+| where tostring(payload.component) == "cw2_phase2_3"
+| project timestamp, severityLevel, event = tostring(payload.event),
+          blob = tostring(payload.blob), line = toint(payload.line),
+          category = tostring(payload.category), windowEndUtc = todatetime(payload.windowEndUtc),
+          avgMetricValue = todouble(payload.avgMetricValue), threshold = todouble(payload.threshold),
+          thresholdScope = tostring(payload.thresholdScope), validated = toint(payload.validated),
+          alerts = toint(payload.alerts), rejected = toint(payload.rejected), operation_Id
+| order by timestamp asc, blob asc, line asc
