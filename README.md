@@ -1,6 +1,6 @@
 # GlobalMart coursework portfolio
 
-Big Data Analytics, 6DATA006W.1. Sanujana, student ID w21204955, Track ODD (last digit 5).
+Big Data Analytics, Sanujana Perera, student ID w21204955, Track ODD (last digit 5).
 
 ## Find the right file
 
