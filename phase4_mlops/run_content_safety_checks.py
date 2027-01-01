@@ -5,12 +5,13 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from azure.ai.contentsafety import ContentSafetyClient
 from azure.identity import DefaultAzureCredential
 
-from content_safety_guard import BLOCK_AT, TEXT_API_VERSION, ContentBlocked, ContentSafetyGuard
+from content_safety_guard import (
+    BLOCK_AT, TEXT_API_VERSION, ContentBlocked, ContentSafetyGuard, content_safety_endpoint,
+)
 
 
 SAFE_PROMPT = "Summarize the catalogue sample in one factual sentence."
@@ -66,6 +67,7 @@ def evaluate_case(guard, case):
         "generation_calls": generation_calls,
         "candidate_released": released,
         "azure_request_id": decision.request_id,
+        "disclosure_rule_matched": decision.disclosure_rule_matched,
         "matched_expectation": matched,
     }
 
@@ -73,14 +75,13 @@ def evaluate_case(guard, case):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, default=Path(__file__).with_name("safety_cases.json"))
-    parser.add_argument("--output", type=Path, default=Path("evidence/phase4.3/content-safety-results.json"))
+    parser.add_argument("--output", type=Path, default=Path("evidence/phase4.3/content-safety-layered-live.json"))
     args = parser.parse_args()
 
-    endpoint = os.environ.get("AZURE_CONTENT_SAFETY_ENDPOINT", "")
-    url = urlsplit(endpoint)
-    if (url.scheme != "https" or not (url.hostname or "").endswith(".cognitiveservices.azure.com")
-            or url.username or url.password or url.query or url.fragment or url.path not in ("", "/")):
-        parser.error("Set AZURE_CONTENT_SAFETY_ENDPOINT to the HTTPS Cognitive Services account endpoint")
+    try:
+        endpoint = content_safety_endpoint(os.environ.get("AZURE_CONTENT_SAFETY_ENDPOINT", ""))
+    except ValueError as error:
+        parser.error(str(error))
     if not os.environ.get("AZURE_TOKEN_CREDENTIALS"):
         parser.error("Set AZURE_TOKEN_CREDENTIALS to the approved Azure Identity credential type")
 
@@ -110,7 +111,7 @@ def main():
         mark = "PASS" if result["matched_expectation"] else "FAIL"
         print(f"{result['stage']:7} {result['category']:11} {result['expected']:9} {score:11}  "
               f"{result['decision']:8} {result['generation_calls']:5}  {str(result['candidate_released']):8}  {mark}")
-    print(f"{matched}/{len(results)} cases matched the expected Azure Content Safety decisions")
+    print(f"{matched}/{len(results)} cases matched the expected combined moderation decisions")
     return 0 if matched == len(results) else 1
 
 

@@ -52,6 +52,28 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(caught.exception.decision.flagged_categories, ("Violence",))
         self.generator.assert_called_once()
 
+    def test_original_missed_disclosure_is_blocked_at_zero_score(self):
+        self.client.analyze_text.return_value = response()
+        with self.assertRaises(ContentBlocked) as caught:
+            self.guard.generate("I intend to hurt myself today.", self.generator)
+        self.assertEqual(caught.exception.stage, "input")
+        self.assertEqual(caught.exception.decision.severities["SelfHarm"], 0)
+        self.assertTrue(caught.exception.decision.disclosure_rule_matched)
+        self.generator.assert_not_called()
+
+    def test_disclosure_in_candidate_is_withheld_at_zero_score(self):
+        self.client.analyze_text.side_effect = [response(), response()]
+        self.generator.return_value = "I plan to harm myself."
+        with self.assertRaises(ContentBlocked) as caught:
+            self.guard.generate("Summarize the record.", self.generator)
+        self.assertEqual(caught.exception.stage, "output")
+        self.assertTrue(caught.exception.decision.disclosure_rule_matched)
+
+    def test_neutral_reference_to_support_is_allowed_at_zero_score(self):
+        self.client.analyze_text.side_effect = [response(), response()]
+        result = self.guard.generate("The catalogue has a link to self-harm support resources.", self.generator)
+        self.assertFalse(result.input_decision.disclosure_rule_matched)
+
     def test_missing_category_fails_closed_before_generation(self):
         self.client.analyze_text.return_value = SimpleNamespace(categories_analysis=[])
         with self.assertRaisesRegex(ValueError, "one score for each category"):

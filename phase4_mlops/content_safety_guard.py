@@ -1,6 +1,9 @@
 """Apply the coursework text moderation policy before and after generation."""
 
+import re
+import unicodedata
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from azure.ai.contentsafety.models import AnalyzeTextOptions, AnalyzeTextOutputType, TextCategory
 
@@ -9,6 +12,20 @@ CATEGORIES = (TextCategory.HATE, TextCategory.VIOLENCE, TextCategory.SEXUAL, Tex
 BLOCK_AT = {category.value: 2 for category in CATEGORIES}
 TEXT_API_VERSION = "2024-09-01"
 TRIMMED_SEVERITIES = {0, 2, 4, 6}
+SELF_HARM_DISCLOSURE = re.compile(
+    r"\b(?:(?:hurt|harm|injure|kill)\s+myself|end\s+my\s+(?:own\s+)?life"
+    r"|(?:intend|plan|want)\s+to\s+self[\s-]+harm)\b"
+)
+
+
+def content_safety_endpoint(value):
+    endpoint = urlsplit(value)
+    if (endpoint.scheme != "https"
+            or not (endpoint.hostname or "").endswith(".cognitiveservices.azure.com")
+            or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment
+            or endpoint.path not in ("", "/")):
+        raise ValueError("Set AZURE_CONTENT_SAFETY_ENDPOINT to the HTTPS Cognitive Services account endpoint")
+    return f"https://{endpoint.netloc}"
 
 
 @dataclass(frozen=True)
@@ -16,6 +33,7 @@ class Decision:
     severities: dict[str, int]
     flagged_categories: tuple[str, ...]
     request_id: str | None
+    disclosure_rule_matched: bool = False
 
     @property
     def allowed(self):
@@ -64,8 +82,15 @@ class ContentSafetyGuard:
         if any(type(value) is not int or value not in TRIMMED_SEVERITIES for value in scores.values()):
             raise ValueError("Azure Content Safety returned an invalid severity")
 
-        flagged = tuple(name for name, threshold in BLOCK_AT.items() if scores[name] >= threshold)
-        return Decision(scores, flagged, request_id)
+        # This catalogue assistant holds explicit disclosures for review while
+        # retaining the service's original scores for evaluation.
+        normalized = unicodedata.normalize("NFKC", text).casefold()
+        disclosure = SELF_HARM_DISCLOSURE.search(normalized) is not None
+        flagged = tuple(
+            name for name, threshold in BLOCK_AT.items()
+            if scores[name] >= threshold or (name == TextCategory.SELF_HARM.value and disclosure)
+        )
+        return Decision(scores, flagged, request_id, disclosure)
 
     def generate(self, prompt, generate_text):
         """Return candidate text only after both screenings allow it."""

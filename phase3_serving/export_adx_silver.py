@@ -56,6 +56,8 @@ def main():
         or any(value is None or value == "" for row in records for value in row)
     ):
         raise ValueError("Silver must contain records with unique record_id and all nine ADX fields")
+    if any(row.record_id != f"consumer_electronics_sales_{row.product_id}" for row in records):
+        raise ValueError("Rebuild Silver with 02_silver.py before exporting: record IDs must use ProductID")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8", newline="") as file:

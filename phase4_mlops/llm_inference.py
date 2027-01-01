@@ -12,9 +12,12 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
+from azure.ai.contentsafety import ContentSafetyClient
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict
+
+from content_safety_guard import TEXT_API_VERSION, ContentBlocked, ContentSafetyGuard, content_safety_endpoint
 
 
 RECORD_COUNT = 10
@@ -183,14 +186,43 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def request_guarded_summary(client, guard, deployment, payload, evidence):
+    prompt = json.dumps(payload, ensure_ascii=False)
+    response = choice = None
+
+    def generate_prose(screened_prompt):
+        nonlocal response, choice
+        response = client.chat.completions.parse(
+            model=deployment,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": screened_prompt},
+            ],
+            response_format=ProductSummary,
+            max_completion_tokens=1600,
+        )
+        if not response.choices:
+            raise ValueError("Foundry did not return a completion choice")
+        choice = response.choices[0]
+        if choice.finish_reason != "stop" or choice.message.refusal or choice.message.parsed is None:
+            raise ValueError("Foundry did not return a complete structured summary")
+        summary = choice.message.parsed
+        validate_summary(summary, evidence)
+        return "\n".join([*(finding.summary for finding in summary.key_findings), summary.recommended_action.action])
+
+    moderation = guard.generate(prompt, generate_prose)
+    return response, choice, moderation
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("data/raw/consumer_electronics_sales_data.csv"))
     parser.add_argument("--product-id", default="5875")
-    parser.add_argument("--output", type=Path, default=Path("evidence/phase4.2"))
+    parser.add_argument("--output", type=Path, default=Path("evidence/phase4.2/guarded-run"))
     args = parser.parse_args()
 
-    required = ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_DEPLOYMENT", "AZURE_TOKEN_CREDENTIALS")
+    required = ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_DEPLOYMENT",
+                "AZURE_CONTENT_SAFETY_ENDPOINT", "AZURE_TOKEN_CREDENTIALS")
     missing = [name for name in required if not os.environ.get(name)]
     if missing:
         parser.error(f"Set the required environment variables: {', '.join(missing)}")
@@ -199,25 +231,19 @@ def main():
     payload, evidence = build_context(records, args.product_id)
     endpoint = foundry_endpoint()
     deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
-    with DefaultAzureCredential(require_envvar=True) as credential:
-        token_provider = get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default")
-        with OpenAI(base_url=endpoint, api_key=token_provider, timeout=45, max_retries=2) as client:
-            response = client.chat.completions.parse(
-                model=deployment,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
-                ],
-                response_format=ProductSummary,
-                max_completion_tokens=1600,
-            )
-
-    if not response.choices:
-        raise ValueError("Foundry did not return a completion choice")
-    choice = response.choices[0]
-    if choice.finish_reason != "stop" or choice.message.refusal or choice.message.parsed is None:
-        raise ValueError("Foundry did not return a complete structured summary")
-    validate_summary(choice.message.parsed, evidence)
+    safety_endpoint = content_safety_endpoint(os.environ["AZURE_CONTENT_SAFETY_ENDPOINT"])
+    try:
+        with DefaultAzureCredential(require_envvar=True) as credential:
+            token_provider = get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default")
+            with (
+                ContentSafetyClient(safety_endpoint, credential, api_version=TEXT_API_VERSION) as safety_client,
+                OpenAI(base_url=endpoint, api_key=token_provider, timeout=45, max_retries=2) as client,
+            ):
+                response, choice, moderation = request_guarded_summary(
+                    client, ContentSafetyGuard(safety_client), deployment, payload, evidence
+                )
+    except ContentBlocked as error:
+        parser.exit(2, f"{error}\n")
     args.output.mkdir(parents=True, exist_ok=True)
     write_json(args.output / "source-context.json", {
         "source_file": args.source.name,
@@ -237,6 +263,12 @@ def main():
         "finish_reason": choice.finish_reason,
         "usage": response.usage.model_dump() if response.usage else None,
         "validated_source_records": evidence.record_count,
+        "moderation": {
+            "input_azure_scores": moderation.input_decision.severities,
+            "output_azure_scores": moderation.output_decision.severities,
+            "input_request_id": moderation.input_decision.request_id,
+            "output_request_id": moderation.output_decision.request_id,
+        },
     })
     print(f"Validated the {response.model} summary against {evidence.record_count} source rows.")
 

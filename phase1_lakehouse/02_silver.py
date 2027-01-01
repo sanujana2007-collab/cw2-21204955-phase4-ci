@@ -30,7 +30,7 @@ typed = (
 valid = typed.filter(F.col("ProductID").isNotNull() & (F.col("ProductID") != ""))
 print("Rejected (empty product_id):", typed.count() - valid.count())
 
-# Use numeric product order to repeat the same record IDs and dates for this file.
+# Numeric product order is used only for the simulated timestamps.
 w = Window.orderBy(F.col("ProductID").cast("long"))
 valid = valid.withColumn("row_position", F.row_number().over(w))
 
@@ -38,7 +38,7 @@ BASE_EPOCH = 1767225600  # 2026-01-01 00:00:00 UTC (fixed start, no randomness)
 
 silver = (
     valid
-    .withColumn("record_id", F.concat_ws("#", F.col("source_file"), F.col("row_position")))
+    .withColumn("record_id", F.concat(F.lit("consumer_electronics_sales_"), F.col("ProductID")))
     .withColumn("product_id", F.col("ProductID").cast("string"))
     .withColumn("category", F.col("ProductCategory"))
     .withColumn("primary_metric", F.col("ProductPrice"))
@@ -59,6 +59,8 @@ silver = (
 
 total = silver.count()
 distinct = silver.select("record_id").distinct().count()
+if total != distinct:
+    raise ValueError("ProductID must be unique within the source dataset before writing Silver")
 print("Silver rows:", total, "| distinct record_id:", distinct)
 
 (silver.write.format("delta").mode("overwrite")

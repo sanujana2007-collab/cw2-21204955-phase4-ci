@@ -1,0 +1,22 @@
+{
+  "delta_version": 0,
+  "exported_rows": 9000,
+  "unique_record_ids": 9000,
+  "category_counts": {
+    "Headphones": 1738,
+    "Laptops": 1842,
+    "Smart Watches": 1810,
+    "Smartphones": 1841,
+    "Tablets": 1769
+  },
+  "first_event_utc": "2026-01-01T00:00:00Z",
+  "last_event_utc": "2026-01-07T05:59:00Z",
+  "csv_sha256": "8fab0e80667d6d74f5320627765b1d6355e6f76ed135676cdbd3713e70757c55",
+  "verification": "Rebuilt from local Bronze with Spark. Compared every exported field to the historical CSV.",
+  "only_record_id_changed": true,
+  "azure_ingestion": "Pending",
+  "examples": [
+    "consumer_electronics_sales_5874",
+    "consumer_electronics_sales_5875"
+  ]
+}

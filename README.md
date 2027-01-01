@@ -21,7 +21,7 @@ The [Predict Consumer Electronics Sales Dataset, version 1](https://www.kaggle.c
 
 The source columns are ProductID, ProductCategory, ProductBrand, ProductPrice, CustomerAge, CustomerGender, PurchaseFrequency, CustomerSatisfaction and PurchaseIntent. The source checksum and counts are in [source-provenance.json](evidence/source-provenance.json). For a fresh copy, download Kaggle version 1 and place the unmodified CSV in data/raw, then compare the filename and checksum with the provenance record.
 
-Silver keeps the original fields. It uses ProductID as the product key, ProductCategory as the category, ProductPrice as the main metric and price-history field, the 1–5 satisfaction score as the second metric, and PurchaseIntent as the 0/1 label. Record IDs use the file name and sorted source row position. Silver creates timestamps at one-minute intervals and makes search text from the source attributes. The price-change batch and shopping events are simulated. The event producer uses seed 42 and records the UTC replay start for each run.
+Silver keeps the original fields. It uses ProductID as the product key, ProductCategory as the category, ProductPrice as the main metric and price-history field, the 1–5 satisfaction score as the second metric, and PurchaseIntent as the 0/1 label. Record IDs use the dataset prefix and original ProductID. Silver checks uniqueness before writing. Silver creates timestamps at one-minute intervals and makes search text from the source attributes. The price-change batch and shopping events are simulated. The event producer uses seed 42 and records the UTC replay start for each run.
 
 ## Run the portfolio
 
@@ -30,7 +30,7 @@ Use Python 3.11 and install the packages from [requirements.txt](requirements.tx
 1. For the lakehouse, run 01_bronze.py through 05_plans.py in order from the repository root. The scripts write local Delta tables. Copy the original file and Delta table folders, including each transaction log, to the bronze, silver and gold ADLS Gen2 containers to reproduce the cloud storage check.
 2. For streaming, set EVENTHUB_CONN in the process environment to a Send-only connection for shopping-events. Run producer.py after the Stream Analytics job is running. Use shopping_windows.sql for the job and deploy the blob_validation project with access to streaming-sink and Application Insights.
 3. For serving, run export_cosmos_products.py and export_adx_silver.py against the Silver snapshot. Set up Cosmos DB for NoSQL serverless with the /product_id partition key. Run the Cosmos SDK benchmark against the loaded sample and run the numbered KQL files against ProductsSilver on the free ADX cluster.
-4. For ML, run prepare_purchase_intent.py to reproduce the category-and-brand split, then submit purchase_intent_automl.yml in Azure ML. Configure the Foundry deployment and credentials through the environment before running llm_inference.py. evaluate.yml runs Ruff and unit tests offline when you push.
+4. For ML, run prepare_purchase_intent.py to reproduce the category-and-brand split, then submit purchase_intent_automl.yml in Azure ML. Configure the Foundry deployment and AZURE_CONTENT_SAFETY_ENDPOINT through the environment before running llm_inference.py. The script screens input and output before saving validated results. evaluate.yml runs Ruff and unit tests offline when you push.
 
 ### Open the dashboard
 
@@ -51,3 +51,5 @@ Open [the local dashboard](http://127.0.0.1:8501). The saved Parquet export cont
 - Phase 4. [Model evaluation](evidence/phase4.1/automl-evaluation.json), [validated JSON](evidence/phase4.2/validated-summary.json), [Content Safety decisions](evidence/phase4.3/content-safety-console.txt) and [GitHub Actions run 5](https://github.com/sanujana2007-collab/cw2-21204955-phase4-ci/actions/runs/53139118083). The report cites [run 4](https://github.com/sanujana2007-collab/cw2-21204955-phase4-ci/actions/runs/52560149731), which passed the same checks.
 
 The benchmark and ADX evidence copies omit the Azure service addresses. The measured results are preserved. The technical report PDF and 2–3 minute demo are part of the Blackboard submission.
+
+The local Silver rebuild and ADX export comparison are in [the stable ID check](evidence/phase3.2/silver-export-stable.json). The [layered guard replay](evidence/phase4.3/content-safety-layered-replay.json) uses the original Azure scores and records the original miss separately.

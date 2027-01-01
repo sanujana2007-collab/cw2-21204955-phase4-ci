@@ -1,3 +1,2 @@
 -r requirements-llm.txt
-azure-ai-contentsafety==1.0.0
 ruff==0.17.8
